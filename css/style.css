@@ -1,0 +1,672 @@
+
+/* ==========================================
+   TASKFLOW - PRODUCTIVITY DASHBOARD
+   BLACK + RUBY RED + SILVER
+   PREMIUM DARK THEME
+========================================== */
+
+
+/* 1. GLOBAL STYLES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #121214;
+    --surface: #222226;
+    --surface-light: #2C2C32;
+    --surface-hover: #38383F;
+
+    --ruby: #E05265;
+    --ruby-light: #F17483;
+    --ruby-dark: #842E3D;
+
+    --silver: #C7CDD5;
+    --silver-light: #E0E3E8;
+
+    --text: #F5F5F7;
+    --text-secondary: #A6AAB2;
+    --muted: #858993;
+
+    --border: #414149;
+    --danger: #E05265;
+    --warning: #D9AD68;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+
+/* 2. MAIN LAYOUT */
+
+.dashboard {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.main-content {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 28px 35px;
+}
+
+
+/* 3. TOP HEADER */
+
+.top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.brand h2 {
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+}
+
+.brand h2 span {
+    color: var(--ruby);
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* 4. PAGE INTRODUCTION */
+
+.page-header {
+    margin-bottom: 22px;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    color: var(--text);
+    margin-bottom: 5px;
+}
+
+.page-header p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+
+/* 5. DAILY MOTIVATION */
+
+.quote-section {
+    background: linear-gradient(
+        115deg,
+        #352027,
+        #21191F
+    );
+
+    border: 1px solid #66323F;
+    border-radius: 12px;
+
+    padding: 25px 28px;
+    margin-bottom: 24px;
+}
+
+.quote-label {
+    color: var(--ruby-light);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    margin-bottom: 13px;
+}
+
+#quote-text {
+    color: var(--text);
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+#quote-author {
+    color: var(--ruby-light);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/* 6. STATISTICS */
+
+.statistics-section {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 21px;
+    transition: 0.2s;
+}
+
+.stat-card:hover {
+    border-color: var(--ruby);
+    transform: translateY(-2px);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 13px;
+}
+
+.stat-icon {
+    font-size: 22px;
+    color: var(--ruby);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.stat-card h3 {
+    font-size: 13px;
+    font-weight: normal;
+    color: var(--text-secondary);
+}
+
+.stat-card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--text);
+    margin-top: 3px;
+}
+
+
+/* 7. ALIGNED TWO-COLUMN WORKSPACE */
+
+.content-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.8fr)
+        minmax(280px, 1fr);
+
+    grid-template-areas:
+        "create overview"
+        "tasks focus";
+
+    gap: 20px;
+
+    align-items: stretch;
+}
+
+
+/* GRID AREAS */
+
+.add-task-section {
+    grid-area: create;
+}
+
+.overview-card {
+    grid-area: overview;
+}
+
+.task-section {
+    grid-area: tasks;
+}
+
+.focus-card {
+    grid-area: focus;
+}
+
+
+/* COMMON WORKSPACE CARDS */
+
+.content-grid > section {
+    min-width: 0;
+    height: 100%;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 23px;
+}
+
+
+/* 8. SECTION HEADINGS */
+
+.section-tag {
+    color: var(--ruby-light);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.section-heading h2,
+.overview-card h2,
+.focus-card h2 {
+    color: var(--text);
+    font-size: 18px;
+    margin-top: 5px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+
+/* 9. CREATE TASK */
+
+.add-task-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#task-input {
+    width: 100%;
+    padding: 13px 15px;
+
+    background: var(--background);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-size: 14px;
+    outline: none;
+}
+
+#task-input::placeholder {
+    color: var(--muted);
+}
+
+#task-input:focus {
+    border-color: var(--ruby);
+    box-shadow: 0 0 0 3px rgba(224, 82, 101, 0.12);
+}
+
+#task-form button {
+    background: var(--ruby);
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 12px;
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#task-form button:hover {
+    background: var(--ruby-light);
+    color: #211419;
+}
+
+
+/* 10. TASK FILTERS */
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.filter-btn {
+    background: #35353B;
+    color: var(--silver);
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    padding: 9px 15px;
+    font-size: 12px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filter-btn:hover {
+    background: var(--surface-hover);
+    border-color: var(--ruby);
+}
+
+.filter-btn.active {
+    background: var(--ruby);
+    color: #FFFFFF;
+    border-color: var(--ruby);
+    font-weight: bold;
+}
+
+
+/* 11. TASK LIST */
+
+#task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+#empty-message {
+    text-align: center;
+    padding: 28px 10px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 13px;
+
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    transition: 0.2s;
+}
+
+.task-item:hover {
+    border-color: var(--ruby);
+}
+
+.task-title {
+    flex: 1;
+    min-width: 0;
+    color: var(--text);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.task-item.completed .task-title {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.task-actions button {
+    padding: 7px 10px;
+
+    background: #35353B;
+    color: var(--silver);
+
+    border: 1px solid #505058;
+    border-radius: 6px;
+
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.task-actions button:hover {
+    background: var(--ruby);
+    color: #FFFFFF;
+    border-color: var(--ruby);
+}
+
+.task-actions button:last-child:hover {
+    background: #A82E40;
+    color: white;
+    border-color: #A82E40;
+}
+
+
+/* 12. PRODUCTIVITY OVERVIEW */
+
+.overview-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin: 23px 0 10px;
+
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.progress-info strong {
+    color: var(--ruby-light);
+    font-size: 17px;
+}
+
+.progress-track {
+    height: 9px;
+    background: #414149;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #B9364C,
+        #E05265,
+        #F17483
+    );
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.overview-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid var(--border);
+
+    font-size: 12px;
+    color: var(--silver);
+}
+
+.overview-item:last-child {
+    border-bottom: none;
+}
+
+.overview-item strong {
+    margin-left: auto;
+    color: var(--text);
+}
+
+.overview-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.completed-dot {
+    background: #75B99B;
+}
+
+.pending-dot {
+    background: var(--warning);
+}
+
+
+/* 13. TODAY'S FOCUS */
+
+.focus-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background: linear-gradient(
+        145deg,
+        #352027,
+        #222226
+    );
+
+    border-color: #66323F !important;
+}
+
+.focus-icon {
+    font-size: 23px;
+    color: var(--ruby-light);
+    margin-bottom: 10px;
+}
+
+.focus-card h2 {
+    margin-top: 7px;
+}
+
+.focus-card p {
+    color: var(--silver);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.focus-divider {
+    border-top: 1px solid #66323F;
+    margin: 18px 0;
+}
+
+.focus-card h3 {
+    color: var(--ruby-light);
+    font-size: 14px;
+}
+
+
+/* 14. FOOTER */
+
+.app-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 28px 0 5px;
+}
+
+
+/* 15. RESPONSIVE DESIGN */
+
+@media (max-width: 750px) {
+
+    .content-grid {
+        grid-template-columns: 1fr;
+
+        grid-template-areas:
+            "create"
+            "overview"
+            "tasks"
+            "focus";
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .top-header {
+        align-items: flex-start;
+    }
+
+    .header-info {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 3px;
+        font-size: 11px;
+    }
+
+    .brand h2 {
+        font-size: 23px;
+    }
+
+    .page-header h1 {
+        font-size: 23px;
+    }
+
+    .statistics-section {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .quote-section,
+    .content-grid > section {
+        padding: 18px;
+    }
+
+    .task-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .task-actions {
+        width: 100%;
+    }
+
+    .filter-buttons {
+        gap: 6px;
+    }
+
+    .filter-btn {
+        padding: 8px 10px;
+    }
+
+}

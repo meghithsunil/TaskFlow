@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TaskFlow - A simple productivity and task management application.">
+
+    <title>TaskFlow | Productivity Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <main class="main-content">
+
+            <!-- TOP HEADER -->
+            <header class="top-header">
+
+                <div class="brand">
+                    <h2>Task<span>Flow</span></h2>
+                    <p>PRODUCTIVITY SPACE</p>
+                </div>
+
+                <div class="header-info">
+                    <span>My Workspace</span>
+                    <span id="current-date"></span>
+                </div>
+
+            </header>
+
+
+            <!-- PAGE INTRODUCTION -->
+            <section class="page-header">
+                <div>
+                    <h1>Welcome to TaskFlow</h1>
+                    <p>Plan your day, manage your tasks and track your progress.</p>
+                </div>
+            </section>
+
+
+            <!-- DAILY MOTIVATION -->
+            <section class="quote-section" id="daily-quote">
+
+                <div class="quote-label">
+                    <span>✦</span> DAILY MOTIVATION
+                </div>
+
+                <p id="quote-text">
+                    Your daily inspiration will appear here.
+                </p>
+
+                <p id="quote-author">— Loading...</p>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="statistics-section" id="statistics">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon">▤</span>
+                        <span class="stat-label">ALL TASKS</span>
+                    </div>
+
+                    <h3>Total Tasks</h3>
+                    <p id="total-count">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon">✓</span>
+                        <span class="stat-label">FINISHED</span>
+                    </div>
+
+                    <h3>Completed</h3>
+                    <p id="completed-count">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon">◷</span>
+                        <span class="stat-label">IN PROGRESS</span>
+                    </div>
+
+                    <h3>Pending</h3>
+                    <p id="pending-count">0</p>
+                </div>
+
+            </section>
+
+
+<!-- MAIN WORKSPACE -->
+
+<div class="content-grid">
+
+    <!-- ROW 1 - CREATE TASK -->
+    <section class="add-task-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-tag">TASK MANAGEMENT</span>
+                <h2>Create New Task</h2>
+                <p class="section-description">
+                    What would you like to accomplish today?
+                </p>
+            </div>
+        </div>
+
+        <form id="task-form">
+
+            <input
+                type="text"
+                id="task-input"
+                placeholder="Enter your task..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">+ Add Task</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- ROW 1 - PRODUCTIVITY OVERVIEW -->
+    <section class="overview-card">
+
+        <span class="section-tag">YOUR PERFORMANCE</span>
+
+        <h2>Productivity Overview</h2>
+
+        <p class="section-description">
+            Track your daily progress.
+        </p>
+
+        <div class="progress-info">
+            <span>Completion Rate</span>
+            <strong id="completion-rate">0%</strong>
+        </div>
+
+        <div
+            class="progress-track"
+            id="progress-track"
+            role="progressbar"
+            aria-label="Task completion"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+        >
+            <div id="progress-bar" class="progress-fill"></div>
+        </div>
+
+        <div class="overview-item">
+            <span class="overview-dot completed-dot"></span>
+            <span>Completed Tasks</span>
+            <strong id="overview-completed">0</strong>
+        </div>
+
+        <div class="overview-item">
+            <span class="overview-dot pending-dot"></span>
+            <span>Pending Tasks</span>
+            <strong id="overview-pending">0</strong>
+        </div>
+
+    </section>
+
+
+    <!-- ROW 2 - MY TASKS -->
+    <section class="task-section" id="tasks">
+
+        <div class="section-heading">
+            <span class="section-tag">YOUR WORKSPACE</span>
+            <h2>My Tasks</h2>
+
+            <p class="section-description">
+                Organize and manage your activities.
+            </p>
+        </div>
+
+        <div class="filter-buttons">
+
+            <button
+                type="button"
+                class="filter-btn active"
+                data-filter="all">
+                All Tasks
+            </button>
+
+            <button
+                type="button"
+                class="filter-btn"
+                data-filter="pending">
+                Pending
+            </button>
+
+            <button
+                type="button"
+                class="filter-btn"
+                data-filter="completed">
+                Completed
+            </button>
+
+        </div>
+
+        <div id="task-list">
+
+            <p id="empty-message">
+                No tasks yet. Add your first task!
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ROW 2 - TODAY'S FOCUS -->
+    <section class="focus-card">
+
+        <div class="focus-icon">✦</div>
+
+        <span class="section-tag">DAILY FOCUS</span>
+
+        <h2>Today's Focus</h2>
+
+        <p>
+            Small steps every day lead to big achievements.
+            Stay consistent and keep moving forward.
+        </p>
+
+        <div class="focus-divider"></div>
+
+        <h3>Daily Reminder</h3>
+
+        <p>
+            Prioritize important tasks and avoid unnecessary
+            distractions.
+        </p>
+
+    </section>
+
+</div>
+
+            <!-- FOOTER -->
+            <footer class="app-footer">
+                <p>TaskFlow · Built with HTML, CSS & JavaScript</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT MODULE -->
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
